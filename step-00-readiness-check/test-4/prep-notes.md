@@ -13,4 +13,4 @@
   - `wrangler` 4.177.0
   Installed on 2026-12-25 at these versions.
 - Cleanup, 2026-12-25: Claude deleted the Worker `step00-test4-rowcount` with your explicit authorization. You deleted the Neon project Ai-Native, which Neon listed under Recently deleted projects with 7 days left.
-- Evidence: the original screenshot of the Neon deletion is in `evidence/`. Keep it local and don't commit it: it shows your account label and other project names.
+- Evidence: the original screenshot of the Neon deletion is kept on your computer, outside this repo, because it shows your account label and other project names. It was included in the `step-00-done` commit by mistake, so it is still in that older commit.

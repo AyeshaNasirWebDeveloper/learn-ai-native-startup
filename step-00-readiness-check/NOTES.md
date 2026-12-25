@@ -12,7 +12,7 @@ Hours: in class 0 · at home 21 · with real people 0 · total 21 (approximate, 
 - Permission rule: the official set-up prompt wrote `.claude/settings.local.json` (git-ignored, mine only). It denies `git commit` and `git push` (Bash and PowerShell), denies setting secrets with `cf` or `wrangler`, and asks before deploys, rollbacks, deletes and database changes. Tested: `git push --dry-run origin main` was refused in both PowerShell and Bash, and nothing was pushed. Not yet tested: the `git commit` deny and the `cf`/`wrangler` rules.
 - Skill self-tests in my local session (2026-12-25, Windows 10): both pass. work-checker 51 of 51, practice-questions 33 of 33.
   - On the unmodified scripts (commit `ed6d812`) they failed on Windows: work-checker passed 47 of 51, and practice-questions crashed before printing results. On the same commit in a Linux cloud session both passed.
-  - They pass now because of local Windows fixes to `check.py` and `practice.py`, which are not in this commit.
+  - They pass now because of local Windows fixes to `check.py` and `practice.py`. Those fixes are committed in this fork.
   - Upstream issue: not posted by me.
 
 ## Founder checks
@@ -57,17 +57,17 @@ Passed. My answers are in `test-2/my-answers.md`.
 
 ### 3. Branch, commit and push in GitHub Desktop
 
-Passes when my fork on GitHub shows this commit and its `step-00-done` tag, both made and pushed by me.
+Passed (2026-12-25). My fork on GitHub shows the `step-00: readiness check` commit (`d121fa4`) and its `step-00-done` tag, both made and pushed by me. I corrected these notes and removed four screenshots after that tag. The follow-up tag for this correction is `step-00-done-v2`.
 
 ### 4. Deploy a Worker that reads a Neon table
 
-Passes when the secret scan of the committed files comes back clean after I push. Every other condition is met (2026-12-25).
+Passed (2026-12-25).
 
 - Deployed URL answers: met. The Worker `step00-test4-rowcount` returned HTTP 200 and `{"count":5}` from a Neon table of five fictional rows.
 - `.dev.vars` is git-ignored: met (`.gitignore` line 5).
-- No connection string in any committed file: a scan of the files before this commit found none. I repeat it on the committed files after pushing.
+- No connection string in any committed file: met. Claude's scans covered the text files of the original commit (`d121fa4`) before and after I pushed it: the 18 planned files before, and every committed text file after. Both scans found none.
 - I can delete the Worker and the database: met, in my judgement. Claude deleted the Worker with my explicit authorization, and its URL then returned HTTP 404. I deleted the Neon project `Ai-Native` myself; on 2026-12-25 Neon listed it under Recently deleted projects, with 7 days left before permanent deletion.
-- Evidence: my original screenshot of the Neon deletion is kept on my computer in `test-4/evidence/`. It is not committed, because it shows my account label and the names of my other projects.
+- Evidence: my original screenshot of the Neon deletion is kept on my computer, outside this repo, because it shows my account label and the names of my other projects. I included it in the `step-00-done` commit by mistake, so it is still in that older commit. It shows no credentials.
 - Who did what: I created the table and set the secret. Claude wrote the code and ran the deploy after I approved it.
 
 ### 5. Explain an agent loop, a tool and an MCP server
@@ -76,7 +76,7 @@ Passed. My answers are in `test-5/my-answers.md`.
 
 ### 6. Write an Agent Skill that Claude picks at the right time
 
-Passed. The skill loaded for request 1 only, and not for requests 2 and 3. The skill and requests are in `test-6/debrief-skill/`. My screenshots of the three runs are kept on my computer and are not committed.
+Passed. The skill loaded for request 1 only, and not for requests 2 and 3. The skill and requests are in `test-6/debrief-skill/`. My screenshots of the three runs are kept on my computer, outside this repo. I included them in the `step-00-done` commit by mistake, so they are still in that older commit.
 
 ### 7. Build a golden set and price a model call
 
@@ -93,7 +93,7 @@ Passed (run on 2026-12-20, checked on 2026-12-25). My own calculation matches Cl
 
 ### Where I start
 
-Step 1. This stays my starting path until all seven toolkit tests pass. Passing all seven, along with the four founder checks, would let me skip the Founder's Toolkit (steps 1 to 6) and start at step 7 if I choose to. If any test fails, I do the toolkit.
+All seven toolkit tests passed. I chose the Step 7 route and skipped the Founder's Toolkit (Steps 1–6), as permitted by the Step 7 README.
 
 ## Reflection
 
