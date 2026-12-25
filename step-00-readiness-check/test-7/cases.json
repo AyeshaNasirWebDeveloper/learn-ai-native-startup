@@ -1,0 +1,7 @@
+[
+  { "id": 1, "bank_line": "Card payment, Office Supplies Ltd, 45.00", "expected": "Office expenses" },
+  { "id": 2, "bank_line": "Bank transfer received, Ahmed Traders, 850.00", "expected": "Sales revenue" },
+  { "id": 3, "bank_line": "Direct debit, FastNet Internet, 60.00", "expected": "Utilities" },
+  { "id": 4, "bank_line": "Card payment, Tech World Computers, 1200.00", "expected": "Equipment" },
+  { "id": 5, "bank_line": "Bank transfer, City Centre Properties, 500.00", "expected": "Rent expense" }
+]

@@ -1,0 +1,7 @@
+{
+  // A name unique to this test, so it can't touch the four existing deployments.
+  "name": "step00-test4-rowcount",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true
+}

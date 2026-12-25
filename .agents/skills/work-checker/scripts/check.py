@@ -126,7 +126,7 @@ def walk(folder):
     for root, dirs, files in os.walk(folder):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for f in sorted(files):
-            yield os.path.join(root, f)
+            yield os.path.join(root, f).replace(os.sep, "/")
 
 def read(p):
     try: return open(p, encoding="utf-8", errors="replace").read()
@@ -142,7 +142,7 @@ def source_files(folder):
     """The product's own code, without tests, evals, scripts and config files."""
     out = []
     for p in code_files(folder):
-        rel = os.path.relpath(p, folder)
+        rel = os.path.relpath(p, folder).replace(os.sep, "/")
         if is_test(p) or "/scripts/" in "/" + rel or rel.startswith("scripts/") or rel.endswith((".config.ts", ".config.js")): continue
         out.append(p)
     return out
@@ -209,6 +209,8 @@ def cmd_secrets(a):
     finish(rep, a.save)
 
 def run_cmd(cmd, cwd, timeout=900):
+    # On Windows npm is npm.cmd, which subprocess only finds through its full path.
+    if not isinstance(cmd, str): cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, shell=isinstance(cmd, str))
         return r.returncode, (r.stdout + r.stderr)
@@ -365,12 +367,12 @@ def find_file(step, rel):
     """Where a named file is: the path from the fork root, the path in the step folder, or the name anywhere in the step folder or venture/."""
     rel = rel.rstrip("/")
     for base in (".", step):
-        if os.path.exists(os.path.join(base, rel)): return os.path.normpath(os.path.join(base, rel))
+        if os.path.exists(os.path.join(base, rel)): return os.path.normpath(os.path.join(base, rel)).replace(os.sep, "/")
     name = os.path.basename(rel)
     for top in (step, VENTURE):
         for root, dirs, files in os.walk(top):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-            if name in files or name in dirs: return os.path.join(root, name)
+            if name in files or name in dirs: return os.path.join(root, name).replace(os.sep, "/")
     return None
 
 URL_RE = re.compile(r"https://[^\s)>\]`]+")
